@@ -3,6 +3,12 @@ Convert a set of MIDI piano tracks into numeric, sequential training data that c
 <br>
 The RNN builds a probability distribution over sequences. By sampling over the distribution, we aim to generate expressive piano performances with some musical structure. Analogous to the Turing Test--can you make a computer make music that sounds plausibly human?
 
+### The Piano-e-Competition MIDI Dataset
+* Recorded on the Yamaha Disklavier (Grand Piano + MIDI recorder)
+* ~1400 expert-level piano performances, all in the Classical style
+  - A "homogeneous" dataset
+* Piano tracks are about as good as MIDIs sound: they capture *most* information in a performance 
+  - Pianos have a relatively simple performance interface as compared to, say, stringed instruments or the human voice (yikes!)
 
 ### About MIDIs
 * It stands for "Musical Instrument Digital Interface." Like a communication protocol for instruments. 
@@ -12,10 +18,6 @@ The RNN builds a probability distribution over sequences. By sampling over the d
   - Velocity here means *dynamics*, that is, loudness or softness.
 * A set of **control changes** for special effects, such as vibrato, pitch-bends, or sustain pedal
 
-### The Yamaha Piano-e-Competition Dataset
-* ~1400 expert-level performances on a single instrument and all in the Classical style
-* Piano tracks are about as good as MIDIs sound: they capture *most* information in a performance 
-  - Pianos have a relatively simple performance interface as compared to, say, stringed instruments or the human voice
 
 ### Preprocessing Pipeline
 * Read MIDIs from an input directory and parse them as Python objects using the `pretty_midi` library
