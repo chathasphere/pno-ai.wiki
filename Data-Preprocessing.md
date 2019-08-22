@@ -30,4 +30,11 @@ The RNN builds a probability distribution over sequences. By sampling over the d
   - Note timings (start and end) are continuous variable, but we round them to multiples of 0.008 seconds
   - Compresses information at (virtually) no cost to fidelity
   - Similarly, fix dynamics to 32 bins (no audible difference)
-* *Encode* samples to lists of 413 (!) distinct instructions
+* *Encode* samples to lists of 413 (!) distinct events
+
+### Sequence Encoding
+- 128 NOTE_ON events (one per pitch)
+- 128 NOTE_OFF events
+- 125 TIME_SHIFT events (advance time forward by some multiple of 8ms)
+- 32 VELOCITY events (sets dynamics to one of 32 bins until another VELOCITY event)
+- Discard sequences shorter than 32 events and trim sequences longer than 512 events.
